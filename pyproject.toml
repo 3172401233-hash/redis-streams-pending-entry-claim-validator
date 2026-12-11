@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "redis-streams-pending-entry-claim-validator"
+version = "1.0.0"
+description = "Deterministic Redis Streams PEL claim generation, failover reconciliation and bounded-memory validator"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+redis-streams-claim-validator = "redis_streams_pending_entry_claim_validator.cli:main"
+
+[tool.setuptools]
+packages = ["redis_streams_pending_entry_claim_validator"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
